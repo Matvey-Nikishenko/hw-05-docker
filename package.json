@@ -1,0 +1,22 @@
+{
+  "name": "hw-05-docker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Express-сервіс із Лекції 4 (приклад C4 — Router), підготовлений до пакування в Docker",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "lint": "eslint src"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.1"
+  }
+}

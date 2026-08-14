@@ -1,0 +1,20 @@
+# HW-05: Docker
+
+`main` — базовий Express-сервіс із Лекції 4 (приклад C4 «Router»).
+Dockerfile, `.dockerignore` і compose-файли додаються у гілці `hw-05`.
+
+## Запуск
+
+```bash
+npm ci
+npm start        # http://localhost:3000
+npm run dev      # node --watch
+```
+
+## Ендпойнти
+
+| Метод | Шлях | Відповідь |
+|-------|------|-----------|
+| GET | `/health` | `200 {"status":"ok",...}` |
+| GET | `/api/users` | `200` зі списком; без `Authorization` — `401` |
+| GET | `/api/users/:id` | `200` або `404` |
