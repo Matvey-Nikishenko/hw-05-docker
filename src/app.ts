@@ -1,6 +1,11 @@
-import express from 'express';
+import express, { type ErrorRequestHandler } from 'express';
 
 import { usersRouter } from './routes/users.js';
+
+const errorHandler: ErrorRequestHandler = (err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ error: 'internal server error' });
+};
 
 export function createApp() {
   const app = express();
@@ -17,10 +22,7 @@ export function createApp() {
     res.status(404).json({ error: 'not found' });
   });
 
-  app.use((err, req, res, next) => {
-    console.error(err);
-    res.status(500).json({ error: 'internal server error' });
-  });
+  app.use(errorHandler);
 
   return app;
 }

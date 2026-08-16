@@ -1,6 +1,11 @@
 import { Router } from 'express';
 
-const users = [
+type User = {
+  id: string;
+  name: string;
+};
+
+const users: User[] = [
   { id: '1', name: 'Ada Lovelace' },
   { id: '2', name: 'Grace Hopper' },
   { id: '42', name: 'Alan Turing' },
@@ -10,7 +15,8 @@ export const usersRouter = Router();
 
 usersRouter.use((req, res, next) => {
   if (!req.headers.authorization) {
-    return res.status(401).json({ error: 'no token' });
+    res.status(401).json({ error: 'no token' });
+    return;
   }
   next();
 });
@@ -23,7 +29,8 @@ usersRouter.get('/:id', (req, res) => {
   const user = users.find((candidate) => candidate.id === req.params.id);
 
   if (!user) {
-    return res.status(404).json({ error: 'user not found' });
+    res.status(404).json({ error: 'user not found' });
+    return;
   }
 
   res.json({

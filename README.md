@@ -1,14 +1,15 @@
 # HW-05: Docker
 
-`main` — базовий Express-сервіс із Лекції 4 (приклад C4 «Router»).
+`main` — базовий Express-сервіс на TypeScript із Лекції 4 (приклад C4 «Router»).
 Dockerfile, `.dockerignore` і compose-файли додаються у гілці `hw-05`.
 
 ## Запуск
 
 ```bash
 npm ci
-npm start        # http://localhost:3000
-npm run dev      # node --watch
+npm run dev      # tsx watch, http://localhost:3000
+npm run build    # tsc → dist/
+npm start        # node dist/server.js
 ```
 
 ## Ендпойнти
