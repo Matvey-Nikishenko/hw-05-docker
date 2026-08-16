@@ -1,21 +1,12 @@
 # HW-05: Docker
 
-`main` — базовий Express-сервіс на TypeScript із Лекції 4 (приклад C4 «Router»).
-Dockerfile, `.dockerignore` і compose-файли додаються у гілці `hw-05`.
-
-## Запуск
-
 ```bash
-npm ci
-npm run dev      # tsx watch, http://localhost:3000
-npm run build    # tsc → dist/
-npm start        # node dist/server.js
+docker compose up -d --build
 ```
 
-## Ендпойнти
+```text
+final     358MB    # multi-stage, node:22-slim, npm ci --omit=dev
+single   1.7GB    # одна стадія, node:22, COPY . ., npm install
+```
 
-| Метод | Шлях | Відповідь |
-|-------|------|-----------|
-| GET | `/health` | `200 {"status":"ok",...}` |
-| GET | `/api/users` | `200` зі списком; без `Authorization` — `401` |
-| GET | `/api/users/:id` | `200` або `404` |
+Повний `node:22` тягне Debian з gcc/python/git, а `npm install` лишає typescript/tsx/@types у фінальному шарі; slim і `--omit=dev` це відрізають, у runner потрапляє лише `dist/`.

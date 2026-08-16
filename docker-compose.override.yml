@@ -1,0 +1,13 @@
+services:
+  api:
+    build:
+      target: builder
+    image: hw-05-api-dev
+    environment:
+      NODE_ENV: development
+    command: npm run dev
+    volumes:
+      - ./src:/app/src
+      - /app/node_modules
+    ports:
+      - "3000:3000"
